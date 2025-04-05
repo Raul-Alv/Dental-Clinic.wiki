@@ -1,3 +1,4 @@
+# Formato de los commits
 Los commits que se usarán en este proyecto intentarán seguir el formato establecido en https://www.conventionalcommits.org/en/v1.0.0/ y en Angular https://github.com/angular/angular/blob/22b96b9/CONTRIBUTING.md#-commit-message-guidelines. 
 
 ## Formato general de los commit
