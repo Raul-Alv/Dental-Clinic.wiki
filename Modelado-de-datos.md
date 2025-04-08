@@ -6,7 +6,7 @@ Los datos para este modelo de datos han sido sacados para aproximarse lo mayorme
 ***
 
 ## Diagrama del modelo de datos
-
+![Diagrama de SQL del modelo 0001](https://github.com/Raul-Alv/Dental-Clinic/blob/main/Imagenes/Diagrama-0001.png "Diagrama de SQL del modelo 0001")
 
 ***
 
