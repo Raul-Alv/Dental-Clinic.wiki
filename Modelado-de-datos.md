@@ -24,3 +24,35 @@ Esta tabla tendrá los valores estáticos del estándar de FHIR sobre los diente
 
 ### Procedimiento
 Un procedimiento lo realizará un practicante sobre un paciente. En el, se establecerá el código SNOMED CT de la operación realizada, en que diente se efectuó, una descripción breve del procedimiento y la fecha en la que fue realizado.
+
+***
+# Formatos RDF
+A continuación se expone el formato de los ficheros exportados por la aplicación en RDF. Todos estos datos están basados en ejemplos y datos en la especificación [FHIR](https://hl7.org/fhir/).
+
+## Procedimiento
+```
+<http://hl7.org/fhir/identifier/5> a fhir:Procedure ;
+    fhir:bodySite [ 
+        fhir:coding [ 
+            fhir:code "161607D" ;
+            fhir:display "Entire permanent maxillary right first premolar tooth" ;
+            fhir:system "http://ada.org/snodent" ] ;
+        fhir:text "Permanent maxillary right first premolar tooth; Universal designation 5; ISO designation 14" ] ;
+    fhir:code [ 
+        fhir:coding [ 
+            fhir:code "63963009" ;
+            fhir:system "http://ada.org/cdt" ] ;
+            fhir:text "Dental prophylaxis" ] ;
+    fhir:performedDateTime "2025-05-27"^^xsd:date ;
+    fhir:performer [ 
+        fhir:actor [ 
+            fhir:reference [ fhir:value "Practitioner/1" ] ] ] ;
+    fhir:status "in-progress" ;
+    fhir:subject [ fhir:value "Patient/2" ] .
+```
+- BodySite: Si tiene, el diente en el que se realiza el procedimiento. Se anota su código, sistema, display y un texto descriptivo
+- Code: Código del procedimiento realizado. Se anota su código, sistema y descripción
+- PerformedDateTime: fecha en la que se ha realizado del procedimiento
+- Performer. Dentista que ha realizado el procedimiento
+- Status: estado en el que se encuentra el procedimiento. Sigue los valores establecidos en FHIR: preparation | in-progress | not-done | on-hold | stopped | completed | entered-in-error | unknown
+- Subject: paciente sobre el que se realiza el procedimiento
